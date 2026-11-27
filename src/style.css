@@ -1,0 +1,258 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #e9e2d2;
+  color: #2c2823;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+  user-select: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.moji-stage {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  touch-action: none;
+  cursor: text;
+}
+
+.moji-stage.draw-cursor {
+  cursor: crosshair;
+}
+
+#ime-input {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  width: 2px;
+  height: 2px;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  resize: none;
+  font-size: 16px;
+  background: transparent;
+}
+
+.moji-brand-top {
+  position: fixed;
+  top: 16px;
+  left: 20px;
+  z-index: 20;
+  pointer-events: none;
+  user-select: none;
+}
+
+.moji-star-wrap {
+  position: fixed;
+  top: 16px;
+  right: 20px;
+  z-index: 20;
+  pointer-events: auto;
+}
+
+@media (min-width: 640px) {
+  .moji-brand-top {
+    top: 24px;
+    left: 32px;
+  }
+
+  .moji-star-wrap {
+    top: 24px;
+    right: 32px;
+  }
+}
+
+.moji-serif-title {
+  font-family: "Noto Serif SC", "Songti SC", "STSong", "PingFang SC", Georgia, serif;
+  letter-spacing: 0.12em;
+}
+
+.moji-wordmark-zh {
+  font-size: 17px;
+  font-weight: 500;
+  color: #2c2823;
+  opacity: 0.85;
+}
+
+.moji-glass-pill {
+  background: rgba(250, 247, 240, 0.74);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(110, 96, 76, 0.14);
+  box-shadow: 0 8px 24px rgba(45, 36, 24, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.62);
+}
+
+.moji-star-btn {
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #5c5244;
+  text-decoration: none;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.moji-star-btn:hover {
+  background: rgba(255, 255, 255, 0.92);
+  color: #2c2823;
+}
+
+.moji-star-btn svg {
+  width: 14px;
+  height: 14px;
+  color: #b58734;
+  flex-shrink: 0;
+}
+
+.moji-bottom-dock {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+@media (min-width: 640px) {
+  .moji-bottom-dock {
+    bottom: 28px;
+  }
+}
+
+.moji-btn-circle {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #5c5244;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, opacity 0.18s ease;
+}
+
+.moji-btn-circle svg {
+  width: 16px;
+  height: 16px;
+}
+
+.moji-btn-circle:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.92);
+  color: #2c2823;
+}
+
+.moji-btn-circle:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.moji-btn-export:hover:not(:disabled) {
+  background: #2c2823;
+  color: #faf7f0;
+}
+
+.moji-btn-export:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.moji-ink-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #1e1d1b;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85), inset 0 1px 2px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease;
+}
+
+#ink-cycle-btn:active .moji-ink-dot {
+  transform: scale(0.82);
+}
+
+.moji-mode-group {
+  border-radius: 9999px;
+  padding: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.moji-icon-btn {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  color: #5c5244;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.moji-icon-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.moji-icon-btn:hover {
+  color: #2c2823;
+}
+
+.moji-icon-btn.active {
+  background: #2c2823;
+  color: #faf7f0;
+}
+
+.moji-toast {
+  position: fixed;
+  top: 64px;
+  left: 50%;
+  transform: translate(-50%, -8px);
+  z-index: 40;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  background: rgba(44, 40, 35, 0.9);
+  color: #faf7f0;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
